@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-721-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7210",
+  "ontologySha256": "bf8ba749961b58a2e503cc5336087084913e6866d6197a2ece0e68d75c06eb12",
+  "ontologyMetadataSha256": "8b3ab6e5b9154778a63095938680b5887e08d82c5573c64a4387fb6b87db5633",
+  "sdkTreeSha256": "be5302eb5e1df71eeb3f64b5f704716b585d3ad1265e3c15c1b79bbc789ec646",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "109928bbdcd3b6c0f0dde55056d0017a877c2d47225778b320baf5acd0ba226d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0618a019214cbcc3c553d95bfe8e1f6428fe499340ecdb8b6238c1444854a7be"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "012009253ec0d2a09b8ffc447a691a0d2c4a5a6a570de8d6416d8f477f62ea9c"
+    },
+    {
+      "path": "sdk/ontology/actions/approveStudyIntake.ts",
+      "sha256": "28fa5e32f8696714722a5f45f83979cda627186bf83f533bf0d9126134be81df"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateResearchOperator.ts",
+      "sha256": "a03fcb97bd79de75e56801a49122503381edad3c82d535ee0bc8fbfb568af806"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateReproducibilityRisk.ts",
+      "sha256": "40b0e525f17f40fd1ff550591f643ba59917ca2a803dccabd0df87a7ff61545f"
+    },
+    {
+      "path": "sdk/ontology/actions/flagIntegrityEvidence.ts",
+      "sha256": "97988d3a736ae1ceeb0e7db5afa6673fe82c33de51109fa9a89617b750c022fe"
+    },
+    {
+      "path": "sdk/ontology/actions/publishFindingsReport.ts",
+      "sha256": "8947873c8da37711dfba4b1b39c59dd8d1dd91bd3bb0d39180807df569729c80"
+    },
+    {
+      "path": "sdk/ontology/actions/submitStudyIntake.ts",
+      "sha256": "8641dae56e255187e5e50e06ac2ab2faf15b497d9ad72ebf0f0dca687e3b357a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "787f4195b886f7c0e775dc769c12aed7daa56be217d43058366969acc002e731"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0b3e2d92b8cb3c03cd1f246cc2586336fa160d933920ed4d604a690ec2cf7d8f"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "1a1896703648fd25744e4eec645c5a83913720325f25d43136853c0fc42440b3"
+    },
+    {
+      "path": "sdk/ontology/objects/FindingsReport.ts",
+      "sha256": "6f04b17688256f4a9b4a15ce70263598225bc44f2b4dd5dadccc5040831faea3"
+    },
+    {
+      "path": "sdk/ontology/objects/IntegrityEvidence.ts",
+      "sha256": "d5f29d6e84896af368c5a32576a848d88c6259eca0461a9e6c86f9a47ffd84bb"
+    },
+    {
+      "path": "sdk/ontology/objects/ReproducibilityRisk.ts",
+      "sha256": "15232f9e1aec92d6fd8afcad1352fbbc106942b396fc1c8bbb95ab9414b5fcf4"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchOperator.ts",
+      "sha256": "7f86057207834c4315bc76d87676183afae74106fd7aba8679a97b509db675ce"
+    },
+    {
+      "path": "sdk/ontology/objects/StudyIntake.ts",
+      "sha256": "956439240cee455c4c4704667d4e72d264c5aa1b4559c0e1d11ce3e7e749da70"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
