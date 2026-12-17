@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StudyIntake } from './StudyIntake.js';
+import type { Isic7210SchemeEntry } from './Isic7210SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FindingsReport {
+export namespace Isic7210Receipt {
   export type PropertyKeys =
-    | 'citationCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublic'
-    | 'publishedAt'
-    | 'reportTitle'
-    | 'summaryText'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentStudy: $SingleLinkAccessor<StudyIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7210SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace FindingsReport {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace FindingsReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublic'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublic: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReportTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryText'
+     *   display name: 'RootCid'
      */
-    readonly summaryText: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace FindingsReport {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FindingsReport, FindingsReport.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7210Receipt, Isic7210Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FindingsReport.Props = keyof FindingsReport.Props,
-  > = $Osdk.Instance<FindingsReport, OPTIONS, K>;
+    K extends keyof Isic7210Receipt.Props = keyof Isic7210Receipt.Props,
+  > = $Osdk.Instance<Isic7210Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FindingsReport.Props = keyof FindingsReport.Props,
+    K extends keyof Isic7210Receipt.Props = keyof Isic7210Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FindingsReport extends $ObjectTypeDefinition {
+export interface Isic7210Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FindingsReport';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7210Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FindingsReport.ObjectSet;
-    props: FindingsReport.Props;
-    linksType: FindingsReport.Links;
-    strictProps: FindingsReport.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FindingsReport';
-    description: 'A published research findings report documenting results, conclusions, and reproducibility status for a completed study under ISIC 7210.';
-    displayName: 'Findings Report';
+    objectSet: Isic7210Receipt.ObjectSet;
+    props: Isic7210Receipt.Props;
+    linksType: Isic7210Receipt.Links;
+    strictProps: Isic7210Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7210Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7210.';
+    displayName: 'ISIC-7210 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface FindingsReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentStudy: $ObjectMetadata.Link<StudyIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7210SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitationCount'
+       *   display name: 'CanonicalTargetId'
        */
-      citationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface FindingsReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface FindingsReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublic'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'ReceiptId'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryText'
+       *   display name: 'RootCid'
        */
-      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface FindingsReport extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FindingsReport';
+    rid: 'ri.Isic7210Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FindingsReport = {
+export const Isic7210Receipt = {
   type: 'object',
-  apiName: 'FindingsReport',
+  apiName: 'Isic7210Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FindingsReport',
+    rid: 'ri.Isic7210Receipt',
   },
-} satisfies FindingsReport & { internalDoNotUseMetadata: { rid: string } } as FindingsReport;
+} satisfies Isic7210Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7210Receipt;
