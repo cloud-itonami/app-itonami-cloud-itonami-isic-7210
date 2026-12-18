@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-7210" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-721-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic7210rdlabontology" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic7210" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic7210" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISIC 7210 Research Lab Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an open-source R&D-lab actor covering study intake, research-integrity evidence assessment, data-reproducibility-risk screening, and findings-report publication for natural sciences and e" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/isic-7210-rd-lab-ontology-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-7210 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-7210: cloud-itonami-isic-7210" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic7210ToRepositoryAnchor",
+    "fromObject": "Isic7210SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic7210ToCanonicalParent",
+    "fromObject": "Isic7210SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 12 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-7210-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "StudyIntake": "entityId",
-  "IntegrityEvidence": "entityId",
-  "ReproducibilityRisk": "entityId",
-  "FindingsReport": "entityId",
-  "ResearchOperator": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isic7210SchemeEntry": "schemeEntryId",
+  "Isic7210ConceptNode": "conceptNodeId",
+  "Isic7210CrosswalkEdge": "crosswalkEdgeId",
+  "Isic7210Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-study-intake": {
-    "objectType": "StudyIntake",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic7210SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-study-intake": {
-    "objectType": "StudyIntake",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic7210ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-integrity-evidence": {
-    "objectType": "IntegrityEvidence",
-    "primaryKey": "entityId"
-  },
-  "escalate-reproducibility-risk": {
-    "objectType": "ReproducibilityRisk",
-    "primaryKey": "entityId"
-  },
-  "publish-findings-report": {
-    "objectType": "FindingsReport",
-    "primaryKey": "entityId"
-  },
-  "deactivate-research-operator": {
-    "objectType": "ResearchOperator",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic7210CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
